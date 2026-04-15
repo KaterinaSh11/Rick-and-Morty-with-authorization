@@ -7,7 +7,6 @@ export const Navbar = () => {
 
   return (
     <nav className={styles.navbar}>
-  
       <div className={styles.left}>
         <Link to="/">Главная</Link>
         <Link to="/characters">Герои</Link>
@@ -15,7 +14,7 @@ export const Navbar = () => {
         <Link to="/episodes">Эпизоды</Link>
       </div>
 
-      {isAuth && (
+      {isAuth && user && (
         <div className={styles.right}>
           <span>{user.email}</span>
           <button onClick={logout} className={styles.linkBtn}>

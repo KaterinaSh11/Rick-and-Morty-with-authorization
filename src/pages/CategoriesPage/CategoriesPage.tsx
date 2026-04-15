@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
 import { characters, locations, episodes } from "../../data";
+import type { CategoryType } from "../../types";
 import styles from "./CategoriesPage.module.css";
 
-export const CategoriesPage = ({ type }) => {
-  let data = [];
+const dataMap = {
+  characters,
+  locations,
+  episodes,
+} as const;
 
-  if (type === "characters") data = characters;
-  if (type === "locations") data = locations;
-  if (type === "episodes") data = episodes;
+export const CategoriesPage = ({ type }: { type: CategoryType }) => {
+  const data = dataMap[type];
 
   return (
     <div className={styles["category-card"]}>
@@ -20,7 +23,7 @@ export const CategoriesPage = ({ type }) => {
               className={styles["category-link"]}
               to={`/${type}/${item.id}`}
             >
-              {item.name || item.title}
+              {item.name}
             </Link>
           </li>
         ))}
