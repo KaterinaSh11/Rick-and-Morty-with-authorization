@@ -1,12 +1,13 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { characters } from "../../data";
+import type { Character } from "../../types";
 import styles from "../styles/card.module.css";
 
 export const CharacterDetail = () => {
-  const { id } = useParams();
-  const navigate  = useNavigate();
+  const { id } = useParams<{ id: string }>();
+  const navigate = useNavigate();
 
-  const character = characters.find((c) => c.id === Number(id));
+  const character = characters.find((c: Character) => c.id === Number(id));
 
   if (!character) return <h2>Персонаж не найден</h2>;
 
@@ -30,7 +31,9 @@ export const CharacterDetail = () => {
           {new Date(character.created).toLocaleString()}
         </p>
       </div>
-      <button className={styles.backButton} onClick={() => navigate(-1)}>← Назад</button>
+      <button className={styles.backButton} onClick={() => navigate(-1)}>
+        ← Назад
+      </button>
     </div>
   );
 };

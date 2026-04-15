@@ -1,12 +1,13 @@
 import { useNavigate, useParams } from "react-router-dom";
 import { episodes } from "../../data";
+import type { Episode } from "../../types";
 import styles from "../styles/card.module.css";
 
 export const EpisodeDetail = () => {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const episode = episodes.find((e) => e.id === Number(id));
+  const episode = episodes.find((e: Episode) => e.id === Number(id));
 
   if (!episode) return <h2>Эпизод не найден</h2>;
 
