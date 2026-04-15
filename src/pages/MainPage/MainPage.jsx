@@ -1,0 +1,16 @@
+import { Link } from "react-router-dom";
+import { useAuth } from "../../AuthContext";
+import styles from "./MainPage.module.css";
+
+export const MainPage = () => {
+  const { isAuth } = useAuth();
+  return (
+    <div className={styles.main}>
+      <h1 className={styles.title}>Rick and Morty Universe</h1>
+      <p className={styles.text}>
+        Добро пожаловать в интерактивный справочник по вселенной Рика и Морти.
+      </p>
+      {!isAuth && <Link to="/login">Login</Link>}
+    </div>
+  );
+};
